@@ -83,6 +83,18 @@ def main():
     write_rgb(SYN / "photo_truth.jpg", apply_preset(photo, TRUTH, truth_lut, seed=9), quality=92)
     compare.main(src, SYN / "photo_truth.jpg", "synth")
 
+    # fail loudly if recovery regresses (limits leave room for platform / library differences)
+    checks = {
+        "LUT mean dE2000 < 1.0": de.mean() < 1.0,
+        "blur within 20%": abs(rec["blur_sigma"] / TRUTH["blur_sigma"] - 1) < 0.2,
+        "bloom sigma within 20%": abs(rb["sigma"] / tb["sigma"] - 1) < 0.2,
+        "vignette a within 0.05": np.abs(np.subtract(rec["vignette"]["a"], TRUTH["vignette"]["a"])).max() < 0.05,
+    }
+    failed = [name for name, ok in checks.items() if not ok]
+    print("\n" + ("FAILED: " + ", ".join(failed) if failed else f"all {len(checks)} recovery checks passed"))
+    if failed:
+        raise SystemExit(1)
+
 
 if __name__ == "__main__":
     main()
