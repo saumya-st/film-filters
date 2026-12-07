@@ -1,5 +1,7 @@
 # film-filters
 
+[![CI](https://github.com/saumya-st/film-filters/actions/workflows/ci.yml/badge.svg)](https://github.com/saumya-st/film-filters/actions/workflows/ci.yml)
+
 Measure a film-camera filter from a phone app's output and rebuild it as an open preset:
 a **3D LUT** (`.cube`) plus **grain, bloom/halation, vignette and lens-softness** parameters.
 The presets feed [**dumpcam**](https://github.com/saumya-st/dumpcam), an Android camera that runs them live on the GPU.
